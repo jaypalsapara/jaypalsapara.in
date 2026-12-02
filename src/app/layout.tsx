@@ -1,10 +1,30 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Inter } from 'next/font/google';
 import './globals.css';
+import { cn } from '@/lib/utils';
+import localFont from 'next/font/local';
+import Provider from '@/components/provider';
 
-const geistSans = Geist({
-    variable: '--font-geist-sans',
-    subsets: ['latin'],
+const timeless = localFont({
+    src: [
+        {
+            path: '../assets/fonts/TimelessSans-SansRegular.woff2',
+            weight: '400',
+            style: 'normal',
+        },
+        {
+            path: '../assets/fonts/TimelessSans-SansMedium.woff2',
+            weight: '500',
+            style: 'normal',
+        },
+    ],
+    variable: '--font-sans',
+    declarations: [
+        {
+            prop: 'font-feature-settings',
+            value: "'ss02' 1, 'ss03' 1, 'ss04' 1, 'ss05' 1, 'ss09' 1",
+        },
+    ],
 });
 
 const geistMono = Geist_Mono({
@@ -21,10 +41,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     return (
         <html
             lang="en"
-            className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+            className={cn('h-full', 'antialiased', geistMono.variable, 'font-sans', timeless.variable)}
             suppressHydrationWarning
         >
-            <body className="flex min-h-full flex-col">{children}</body>
+            <body className="flex min-h-full flex-col">
+                <Provider>{children}</Provider>
+            </body>
         </html>
     );
 }
