@@ -125,13 +125,13 @@
         @apply border-border outline-ring/50;
     }
     body {
-        @apply bg-neutral-50 text-foreground dark:bg-neutral-950;
+        @apply bg-background text-foreground;
     }
     button:not(:disabled),
     [role='button']:not(:disabled) {
         cursor: pointer;
     }
     html {
-        @apply font-sans;
+        @apply scrollbar-thin font-sans;
     }
 }

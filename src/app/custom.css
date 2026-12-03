@@ -5,3 +5,9 @@
 .dark {
     --brand: oklch(0.546 0.245 262.881);
 }
+
+@layer utilities {
+    .inline-link {
+        @apply underline decoration-primary/30 decoration-1 underline-offset-[0.2em] transition-colors hover:decoration-primary data-[ink=true]:font-medium data-[ink=true]:text-primary;
+    }
+}

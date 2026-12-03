@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono, Inter } from 'next/font/google';
+import { Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import localFont from 'next/font/local';
@@ -22,7 +22,7 @@ const timeless = localFont({
     declarations: [
         {
             prop: 'font-feature-settings',
-            value: "'ss02' 1, 'ss03' 1, 'ss04' 1, 'ss05' 1, 'ss09' 1",
+            value: "'ss02' 1, 'ss03' 1, 'ss04' 1, 'ss05' 1, 'ss07' 1, 'ss09' 1",
         },
     ],
 });
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             className={cn('h-full', 'antialiased', geistMono.variable, 'font-sans', timeless.variable)}
             suppressHydrationWarning
         >
-            <body className="flex min-h-full flex-col">
+            <body>
                 <Provider>{children}</Provider>
             </body>
         </html>
