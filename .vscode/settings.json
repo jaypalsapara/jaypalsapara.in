@@ -1,5 +1,5 @@
 {
-    "js/ts.tsdk.path": "node_modules\\typescript",
+    // "js/ts.tsdk.path": "node_modules\\typescript",
     "editor.defaultFormatter": "oxc.oxc-vscode",
     "tailwindCSS.classFunctions": ["cva", "cx"],
     "workbench.editor.customLabels.patterns": {

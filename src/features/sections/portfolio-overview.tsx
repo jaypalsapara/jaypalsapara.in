@@ -1,5 +1,7 @@
+import { Icon } from '@/components/ui/icon';
 import { wrapperVariant } from '@/components/wrapper';
 import { cn } from 'cn';
+import { Check, Crown } from 'lucide-react';
 
 interface Props {
     className?: string;
@@ -18,9 +20,13 @@ function PortfolioOverview({ className }: Props) {
 
 function OverviewCard() {
     return (
-        <div className="space-y-2 p-8 py-12 text-center">
-            <p className="text-2xl font-medium tracking-[-0.04em]">100%</p>
-            <p className="font-mono text-sm tracking-[-0.01em] text-muted-foreground">Job Success Score</p>
+        <div className="group/overview flex flex-col items-center space-y-2 p-8 py-12 text-center">
+            <span className="grid size-10 place-content-center rounded-md bg-brand/10 grayscale group-hover/overview:grayscale-0">
+                <Icon node={Crown} className="size-5 text-brand" />
+            </span>
+            <p className="text-sm tracking-[-0.01em] text-muted-foreground">
+                <span className="font-medium text-foreground">100%</span> Job Success Score
+            </p>
         </div>
     );
 }
