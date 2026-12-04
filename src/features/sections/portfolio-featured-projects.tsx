@@ -1,3 +1,4 @@
+import { Noise } from '@/components/noise';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { wrapperVariant } from '@/components/wrapper';
@@ -22,7 +23,10 @@ function PortfolioFeaturedProjects({ className }: Props) {
 function FeaturedProjectCard() {
     return (
         <div className="relative isolate flex flex-col even:*:first:aspect-square">
-            <div className="aspect-4/3 bg-muted"></div>
+            <div className="aspect-4/3 bg-muted relative">
+                <Noise />
+                <img src="https://picsum.photos/200/300" alt="" className="size-full object-cover" />
+            </div>
             <div className="flex flex-col gap-2 px-8 pt-6 pb-10">
                 <h3 className="text-lg/[1.4] font-medium tracking-[-0.02em]">
                     <a href="#" className={'flex items-center gap-2 underline-offset-4 hover:underline'}>
@@ -31,7 +35,7 @@ function FeaturedProjectCard() {
                         <Icon node={Globe} className="size-4 text-muted-foreground/60" />
                     </a>
                 </h3>
-                <p className={'text-base/normal font-medium tracking-[-0.01em] text-muted-foreground/80'}>
+                <p className={'text-base/normal font-medium tracking-[-0.01em] text-pretty text-muted-foreground/80'}>
                     The best place to deploy, run, and scale your applications.
                 </p>
             </div>

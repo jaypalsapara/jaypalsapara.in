@@ -42,11 +42,11 @@ function PortfolioHero({ className }: Props) {
                 <p>Turning product ideas into shipped products and providing ongoing support.</p>
 
                 <div className={'flex items-center gap-4'}>
-                    <Button size={'lg'}>
+                    <Button size={'xl'}>
                         Scheldule a call
-                        <Icon node={ArrowUpRight} />
+                        <Icon node={ArrowUpRight} data-icon="inline-end" />
                     </Button>
-                    <Button variant={'outline'} size={'lg'} className={'text-foreground'}>
+                    <Button variant={'outline'} size={'xl'} className={'text-foreground'}>
                         Email me
                     </Button>
                 </div>
