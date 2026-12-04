@@ -9,7 +9,7 @@ function Cube({ className, shadow = 'onHover', ...props }: Props) {
     return (
         <div
             className={cn(
-                'group/cube flex size-16 items-center justify-center overflow-clip',
+                'group/cube flex size-16 items-center justify-center overflow-hidden p-0.5',
                 '**:data-[cube-face^=inner-]:transition-transform hover:**:data-[cube-face^=inner-]:-translate-y-5',
                 '**:data-[cube-face^=outer-]:transition-transform hover:**:data-[cube-face^=outer-]:-translate-y-5',
                 '**:data-[cube-corner^=outer-]:transition-transform hover:**:data-[cube-corner^=outer-]:-translate-y-5',
