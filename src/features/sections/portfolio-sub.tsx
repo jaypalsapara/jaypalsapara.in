@@ -1,6 +1,7 @@
 'use client';
 
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Cube, CubeFat, CubeThick, CubeThin } from '@/components/cube';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Wrapper } from '@/components/wrapper';
 import { handleSmoothJump } from '@/lib/helper';
 import { clamp } from '@/lib/utils';
@@ -42,7 +43,7 @@ function PortfolioSub({ children }: Props) {
     return (
         <Wrapper className="grid divide-x p-0 xl:grid-cols-[min-content_1fr]">
             <PortfolioSubContext.Provider value={{ list, setList }}>
-                <aside className="w-53 px-8 py-20">
+                <aside className="hidden w-53 px-8 py-20 xl:block">
                     <PortfolioSubNav />
                 </aside>
                 <div className="divide-y">{children}</div>
@@ -156,6 +157,19 @@ function PortfolioSubSkills() {
                         <TabsTrigger value={'integrations'}>Integrations</TabsTrigger>
                     </TabsList>
                     <hr className="-mx-10 -mt-2" />
+                    <TabsContent value={'capabilities'}>
+                        <div className='flex gap-0'>
+                            <Cube>
+                                <CubeFat />
+                            </Cube>
+                            <Cube>
+                                <CubeThick />
+                            </Cube>
+                            <Cube>
+                                <CubeThin />
+                            </Cube>
+                        </div>
+                    </TabsContent>
                 </Tabs>
             </div>
         </PortfolioSubSection>

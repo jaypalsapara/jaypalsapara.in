@@ -12,10 +12,7 @@ import { PortfolioOverview } from '@/features/sections/portfolio-overview';
 export default function Home() {
     return (
         <div className="divide-y">
-            <PortfolioHero className="min-h-[min(calc(100svh-9rem),64rem)] border-b-0" />
-            <Wrapper className="pt-0 pb-4">
-                <h2 className="font-mono text-sm/normal tracking-[-0.01em] text-muted-foreground">Recent work</h2>
-            </Wrapper>
+            <PortfolioHero className="min-h-[min(calc(100svh-7.5rem),64rem)]" />
             <PortfolioFeaturedProjects />
             <PortfolioOverview />
             <PortfolioSub>

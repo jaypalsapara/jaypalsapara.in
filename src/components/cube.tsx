@@ -1,0 +1,1507 @@
+import { cn } from 'cn';
+import { ComponentProps } from 'react';
+
+interface Props extends ComponentProps<'div'> {}
+
+function Cube({ className, ...props }: Props) {
+    return (
+        <div
+            className={cn(
+                'group/cube flex size-16 items-center justify-center overflow-hidden',
+                '**:data-[cube-face^=inner-]:transition-transform hover:**:data-[cube-face^=inner-]:-translate-y-5',
+                '**:data-[cube-face^=outer-]:transition-transform hover:**:data-[cube-face^=outer-]:-translate-y-5',
+                className,
+            )}
+            {...props}
+        />
+    );
+}
+
+function CubeFat() {
+    return (
+        <svg width="350" height="350" viewBox="0 0 350 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="Cube-fat" clipPath="url(#clip0_291_263)">
+                <g id="frame">
+                    <foreignObject x="0" y="0" width="350" height="350" overflow="visible" data-figma-3d="true">
+                        <div style={{ position: 'relative', width: '350px', height: '350px' }}>
+                            <div
+                                style={{
+                                    position: 'absolute',
+                                    left: '0',
+                                    top: '0',
+                                    margin: '0',
+                                    width: '200px',
+                                    height: '200px',
+                                    transformOrigin: '0 0',
+                                    transform:
+                                        'matrix(1, 0, 0, 1, 75, 75) translate(50%, 50%) rotateX(-35.25deg) rotateY(45deg) translate(-50%, -50%)',
+                                    transformStyle: 'preserve-3d',
+                                }}
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="200"
+                                    height="200"
+                                    overflow="visible"
+                                    style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                >
+                                    <g id="Outer"></g>
+                                </svg>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 0, 0) translateZ(100px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - front">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836"
+                                                width="200"
+                                                height="200"
+                                                fill="white"
+                                                fillOpacity="0.05"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform: 'matrix(1, 0, 0, 1, 0, 0) translateZ(-100px) rotateY(-90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - left">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_2"
+                                                width="200"
+                                                height="200"
+                                                fill="#808080"
+                                                fillOpacity="0.3"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 200, 0) translateZ(-100px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - top">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_3"
+                                                width="200"
+                                                height="200"
+                                                fill="#FAFAFA"
+                                                fillOpacity="0.4"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 0, 200) translateZ(100px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - shadow">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect id="Rectangle 34624836_4" width="200" height="200" fill="black" />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 0, 200) translateZ(100px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - bottom">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_5"
+                                                width="200"
+                                                height="200"
+                                                fill="#D9D9D9"
+                                                fillOpacity="0.2"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 200, 200) translateZ(-100px) rotateY(-180deg) rotateZ(-90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - back">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_6"
+                                                width="200"
+                                                height="200"
+                                                fill="#D9D9D9"
+                                                fillOpacity="0.2"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 200, 200) translateZ(100px) rotateX(-90deg) rotateY(90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - right">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_7"
+                                                width="200"
+                                                height="200"
+                                                fill="#D9D9D9"
+                                                fillOpacity="0.2"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '157.5px',
+                                        height: '157.5px',
+                                        transformOrigin: '0 0',
+                                        transform: 'matrix(1, 0, 0, 1, 21.25, 21.25)',
+                                        transformStyle: 'preserve-3d',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="157.5"
+                                        height="157.5"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Inner"></g>
+                                    </svg>
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '157.5px',
+                                            height: '157.5px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 0, 0) translateZ(78.75px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="157.5"
+                                            height="157.5"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - front_2">
+                                                <rect
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_8"
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '157.5px',
+                                            height: '157.5px',
+                                            transformOrigin: '0 0',
+                                            transform: 'matrix(1, 0, 0, 1, 0, 0) translateZ(-78.75px) rotateY(-90deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="157.5"
+                                            height="157.5"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - left_2">
+                                                <rect
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_9"
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '157.5px',
+                                            height: '157.5px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 157.5, 0) translateZ(-78.75px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="157.5"
+                                            height="157.5"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - top_2">
+                                                <rect
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_10"
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '157.5px',
+                                            height: '157.5px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 0, 157.5) translateZ(78.75px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="157.5"
+                                            height="157.5"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - bottom_2">
+                                                <rect
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_11"
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '157.5px',
+                                            height: '157.5px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 157.5, 157.5) translateZ(-78.75px) rotateY(-180deg) rotateZ(-90deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="157.5"
+                                            height="157.5"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - back_2">
+                                                <rect
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_12"
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '157.5px',
+                                            height: '157.5px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 157.5, 157.5) translateZ(78.75px) rotateX(-90deg) rotateY(90deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="157.5"
+                                            height="157.5"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - right_2">
+                                                <rect
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_13"
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                </g>
+            </g>
+            <defs>
+                <clipPath id="clip0_291_263">
+                    <rect width="350" height="350" fill="white" />
+                </clipPath>
+            </defs>
+        </svg>
+    );
+}
+
+function CubeThick() {
+    return (
+        <svg width="350" height="350" viewBox="0 0 350 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="Cube-thick" clipPath="url(#clip0_291_280)">
+                <g id="Frame">
+                    <foreignObject x="0" y="0" width="350" height="350" overflow="visible" data-figma-3d="true">
+                        <div style={{ position: 'relative', width: '350px', height: '350px' }}>
+                            <div
+                                data-cube="outer"
+                                style={{
+                                    position: 'absolute',
+                                    left: '0',
+                                    top: '0',
+                                    margin: '0',
+                                    width: '200px',
+                                    height: '200px',
+                                    transformOrigin: '0 0',
+                                    transform:
+                                        'matrix(1, 0, 0, 1, 110.5, 95.5) translate(50%, 50%) rotateX(-35.25deg) rotateY(45deg) translate(-50%, -50%)',
+                                    transformStyle: 'preserve-3d',
+                                }}
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="200"
+                                    height="200"
+                                    overflow="visible"
+                                    style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                >
+                                    <g id="Outer"></g>
+                                </svg>
+                                <div
+                                    data-cube-face="outer-front"
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 0, 0) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - front">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836"
+                                                width="200"
+                                                height="200"
+                                                fill="white"
+                                                fillOpacity="0.05"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    data-cube-face="outer-left"
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '100px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform: 'matrix(1, 0, 0, 1, 0, 0) translateZ(-100px) rotateY(-90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="100"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - left">
+                                            <rect
+                                                width="100"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_2"
+                                                width="100"
+                                                height="200"
+                                                fill="#808080"
+                                                fillOpacity="0.3"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    data-cube-face="outer-top"
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '100px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 200, 0) translateZ(-100px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="100"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - top">
+                                            <rect
+                                                width="100"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_3"
+                                                width="100"
+                                                height="200"
+                                                fill="#FAFAFA"
+                                                fillOpacity="0.4"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    data-cube-face="shadow"
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '100px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 0, 200) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="100"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - shadow">
+                                            <rect
+                                                width="200"
+                                                height="100"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect id="Rectangle 34624836_4" width="200" height="100" fill="black" />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    data-cube-face="outer-bottom"
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '100px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 0, 200) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="100"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - bottom">
+                                            <rect
+                                                width="200"
+                                                height="100"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_5"
+                                                width="200"
+                                                height="100"
+                                                fill="#D9D9D9"
+                                                fillOpacity="0.2"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    data-cube-face="outer-back"
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 200, 200) translateZ(-100px) rotateY(-180deg) rotateZ(-90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - back">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_6"
+                                                width="200"
+                                                height="200"
+                                                fill="#D9D9D9"
+                                                fillOpacity="0.2"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    data-cube-face="outer-right"
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '100px',
+                                        transformOrigin: '0 0',
+                                        transform: 'matrix(1, 0, 0, 1, 200, 200) rotateX(-90deg) rotateY(90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="100"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - right">
+                                            <rect
+                                                width="200"
+                                                height="100"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_7"
+                                                width="200"
+                                                height="100"
+                                                fill="#D9D9D9"
+                                                fillOpacity="0.2"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    data-cube="inner"
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '157.5px',
+                                        height: '157.5px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 21.25, 21.25) translate(50%, 50%) translateZ(-10.625px) translate(-50%, -50%)',
+                                        transformStyle: 'preserve-3d',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="157.5"
+                                        height="157.5"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Inner"></g>
+                                    </svg>
+                                    <div
+                                        data-cube-face="inner-front"
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '157.5px',
+                                            height: '157.5px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 0, 0) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="157.5"
+                                            height="157.5"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - front_2">
+                                                <rect
+                                                    x="3"
+                                                    y="3"
+                                                    width="151.5"
+                                                    height="151.5"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_8"
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    fill="white"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        data-cube-face="inner-left"
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '78.75px',
+                                            height: '157.5px',
+                                            transformOrigin: '0 0',
+                                            transform: 'matrix(1, 0, 0, 1, 0, 0) translateZ(-78.75px) rotateY(-90deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="78.75"
+                                            height="157.5"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - left_2">
+                                                <rect
+                                                    width="78.75"
+                                                    height="157.5"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_9"
+                                                    width="78.75"
+                                                    height="157.5"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        data-cube-face="inner-top"
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '78.75px',
+                                            height: '157.5px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 157.5, 0) translateZ(-78.75px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="78.75"
+                                            height="157.5"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - top_2">
+                                                <rect
+                                                    width="78.75"
+                                                    height="157.5"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_10"
+                                                    width="78.75"
+                                                    height="157.5"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        data-cube-face="inner-bottom"
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '157.5px',
+                                            height: '78.75px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 0, 157.5) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="157.5"
+                                            height="78.75"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - bottom_2">
+                                                <rect
+                                                    width="157.5"
+                                                    height="78.75"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_11"
+                                                    width="157.5"
+                                                    height="78.75"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        data-cube-face="inner-back"
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '157.5px',
+                                            height: '157.5px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 157.5, 157.5) translateZ(-78.75px) rotateY(-180deg) rotateZ(-90deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="157.5"
+                                            height="157.5"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - back_2">
+                                                <rect
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_12"
+                                                    width="157.5"
+                                                    height="157.5"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        data-cube-face="inner-right"
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '157.5px',
+                                            height: '78.75px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 157.5, 157.5) rotateX(-90deg) rotateY(90deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="157.5"
+                                            height="78.75"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - right_2">
+                                                <rect
+                                                    width="157.5"
+                                                    height="78.75"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_13"
+                                                    width="157.5"
+                                                    height="78.75"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.8"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                </g>
+            </g>
+            <defs>
+                <clipPath id="clip0_291_280">
+                    <rect width="350" height="350" fill="white" />
+                </clipPath>
+            </defs>
+        </svg>
+    );
+}
+
+function CubeThin() {
+    return (
+        <svg width="350" height="350" viewBox="0 0 350 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="Cube-thin" clipPath="url(#clip0_291_297)">
+                <g id="Frame">
+                    <foreignObject x="0" y="0" width="350" height="350" overflow="visible" data-figma-3d="true">
+                        <div style={{ position: 'relative', width: '350px', height: '350px' }}>
+                            <div
+                                style={{
+                                    position: 'absolute',
+                                    left: '0',
+                                    top: '0',
+                                    margin: '0',
+                                    width: '200px',
+                                    height: '200px',
+                                    transformOrigin: '0 0',
+                                    transform:
+                                        'matrix(1, 0, 0, 1, 128, 106) translate(50%, 50%) rotateX(-35.25deg) rotateY(45deg) translate(-50%, -50%)',
+                                    transformStyle: 'preserve-3d',
+                                }}
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="200"
+                                    height="200"
+                                    overflow="visible"
+                                    style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                >
+                                    <g id="Outer"></g>
+                                </svg>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 0, 0) translateZ(-50px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - front">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836"
+                                                width="200"
+                                                height="200"
+                                                fill="white"
+                                                fillOpacity="0.05"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '50px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform: 'matrix(1, 0, 0, 1, 0, 0) translateZ(-100px) rotateY(-90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="50"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - left">
+                                            <rect
+                                                width="50"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_2"
+                                                width="50"
+                                                height="200"
+                                                fill="#808080"
+                                                fillOpacity="0.3"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '50px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 200, 0) translateZ(-100px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="50"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - top">
+                                            <rect
+                                                width="50"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_3"
+                                                width="50"
+                                                height="200"
+                                                fill="#D9D9D9"
+                                                fillOpacity="0.4"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '50px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 0, 200) translateZ(-50px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="50"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - shadow">
+                                            <rect
+                                                width="200"
+                                                height="50"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect id="Rectangle 34624836_4" width="200" height="50" fill="black" />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '50px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 0, 200) translateZ(-50px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="50"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - bottom">
+                                            <rect
+                                                width="200"
+                                                height="50"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_5"
+                                                width="200"
+                                                height="50"
+                                                fill="#D9D9D9"
+                                                fillOpacity="0.2"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 200, 200) translateZ(-100px) rotateY(-180deg) rotateZ(-90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - back">
+                                            <rect
+                                                width="200"
+                                                height="200"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_6"
+                                                width="200"
+                                                height="200"
+                                                fill="#D9D9D9"
+                                                fillOpacity="0.2"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '50px',
+                                        transformOrigin: '0 0',
+                                        transform:
+                                            'matrix(1, 0, 0, 1, 200, 200) translateZ(-50px) rotateX(-90deg) rotateY(90deg)',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="50"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Faces - right">
+                                            <rect
+                                                width="200"
+                                                height="50"
+                                                stroke="black"
+                                                strokeWidth="6"
+                                                strokeLinejoin="bevel"
+                                            />
+                                            <rect
+                                                id="Rectangle 34624836_7"
+                                                width="200"
+                                                height="50"
+                                                fill="#D9D9D9"
+                                                fillOpacity="0.2"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        left: '0',
+                                        top: '0',
+                                        margin: '0',
+                                        width: '200px',
+                                        height: '200px',
+                                        transformOrigin: '0 0',
+                                        transform: 'matrix(1, 0, 0, 1, 0, 0)',
+                                        transformStyle: 'preserve-3d',
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="200"
+                                        height="200"
+                                        overflow="visible"
+                                        style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                    >
+                                        <g id="Inner"></g>
+                                    </svg>
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            left: '0',
+                                            top: '0',
+                                            margin: '0',
+                                            width: '200px',
+                                            height: '200px',
+                                            transformOrigin: '0 0',
+                                            transform:
+                                                'matrix(1, 0, 0, 1, 0, 0) translateZ(-75px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="200"
+                                            height="200"
+                                            overflow="visible"
+                                            style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                                        >
+                                            <g id="Faces - front_2">
+                                                <rect
+                                                    width="200"
+                                                    height="200"
+                                                    stroke="black"
+                                                    strokeWidth="6"
+                                                    strokeLinejoin="bevel"
+                                                />
+                                                <rect
+                                                    id="Rectangle 34624836_8"
+                                                    width="200"
+                                                    height="200"
+                                                    fill="#3F81EA"
+                                                    fillOpacity="0.95"
+                                                />
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                </g>
+            </g>
+            <defs>
+                <clipPath id="clip0_291_297">
+                    <rect width="350" height="350" fill="white" />
+                </clipPath>
+            </defs>
+        </svg>
+    );
+}
+
+export { Cube, CubeFat, CubeThick, CubeThin };
