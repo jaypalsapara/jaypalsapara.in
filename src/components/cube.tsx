@@ -1585,10 +1585,10 @@ function CubeThin({ children, color = '#3F81EA', ...props }: CubeProps) {
 
 function CubeFatTrans({ children, color = '#3F81EA', ...props }: CubeProps) {
     return (
-        <svg width="350" height="505" viewBox="0 0 350 505" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <svg width="350" height="350" viewBox="0 0 350 350" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
             <g id="Cube-fat-trans">
-                <foreignObject x="0" y="0" width="350" height="505" overflow="visible" data-figma-3d="true">
-                    <div style={{ position: 'relative', width: '350px', height: '505px' }}>
+                <foreignObject x="0" y="0" width="350" height="350" overflow="visible" data-figma-3d="true">
+                    <div style={{ position: 'relative', width: '350px', height: '350px' }}>
                         <div
                             style={{
                                 position: 'absolute',
@@ -1598,7 +1598,7 @@ function CubeFatTrans({ children, color = '#3F81EA', ...props }: CubeProps) {
                                 width: '284px',
                                 height: '328px',
                                 transformOrigin: '0 0',
-                                transform: 'matrix(1, 0, 0, 1, 33, 88.2527)',
+                                transform: 'matrix(1, 0, 0, 1, 33, 11)',
                                 transformStyle: 'preserve-3d',
                             }}
                         >
@@ -2821,7 +2821,7 @@ function CubeFatTrans({ children, color = '#3F81EA', ...props }: CubeProps) {
                                             height: '157.5px',
                                             transformOrigin: '0 0',
                                             transform:
-                                                'matrix(1, 0, 0, 1, 0, 0) translate(50%, 50%) rotateX(-180deg) rotateY(-135deg) rotateZ(-180deg) translate(-50%, -50%)',
+                                                'matrix(1, 0, 0, 1, 0, 0) translate(50%, 50%) rotateX(-180deg) rotateY(-135deg) rotateZ(-180deg) scaleY(1.225) translate(-50%, -50%)',
                                         }}
                                         data-cube-face="inner-front"
                                     >
