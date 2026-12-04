@@ -331,6 +331,101 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
             ],
         },
     },
+    thin: {
+        width: 350,
+        height: 350,
+        outer: {
+            container: {
+                width: 200,
+                height: 200,
+                transform:
+                    'matrix(1, 0, 0, 1, 128, 106) translate(50%, 50%) rotateX(-35.25deg) rotateY(45deg) translate(-50%, -50%)',
+            },
+            faces: [
+                face(
+                    'outer-front',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 0, 0) translateZ(-50px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
+                    '#fff',
+                    0.05,
+                    { stroke: true },
+                ),
+                face(
+                    'outer-left',
+                    50,
+                    200,
+                    'matrix(1, 0, 0, 1, 0, 0) translateZ(-100px) rotateY(-90deg)',
+                    '#808080',
+                    0.3,
+                    { stroke: true },
+                ),
+                face(
+                    'outer-top',
+                    50,
+                    200,
+                    'matrix(1, 0, 0, 1, 200, 0) translateZ(-100px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
+                    '#D9D9D9',
+                    0.4,
+                    { stroke: true },
+                ),
+                face(
+                    'shadow',
+                    200,
+                    50,
+                    'matrix(1, 0, 0, 1, 0, 200) translateZ(-50px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                    '#000',
+                    1,
+                    { stroke: true },
+                ),
+                face(
+                    'outer-bottom',
+                    200,
+                    50,
+                    'matrix(1, 0, 0, 1, 0, 200) translateZ(-50px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                    '#D9D9D9',
+                    0.2,
+                    { stroke: true },
+                ),
+                face(
+                    'outer-back',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 200, 200) translateZ(-100px) rotateY(-180deg) rotateZ(-90deg)',
+                    '#D9D9D9',
+                    0.2,
+                    { stroke: true },
+                ),
+                face(
+                    'outer-right',
+                    200,
+                    50,
+                    'matrix(1, 0, 0, 1, 200, 200) translateZ(-50px) rotateX(-90deg) rotateY(90deg)',
+                    '#D9D9D9',
+                    0.2,
+                    { stroke: true },
+                ),
+            ],
+        },
+        inner: {
+            container: {
+                width: 200,
+                height: 200,
+                transform: 'matrix(1, 0, 0, 1, 0, 0)',
+            },
+            faces: [
+                face(
+                    'inner-front',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 0, 0) translateZ(-75px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
+                    'red',
+                    0.95,
+                    { stroke: true },
+                ),
+            ],
+        },
+    },
 };
 
 interface Props {

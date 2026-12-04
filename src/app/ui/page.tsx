@@ -5,7 +5,7 @@ interface Props {}
 export default function Ui({}: Props) {
     return (
         <div>
-            <Cube variant='thick' />
+            <Cube variant="thin" />
         </div>
     );
 }
