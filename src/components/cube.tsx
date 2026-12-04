@@ -7,7 +7,7 @@ function Cube({ className, ...props }: Props) {
     return (
         <div
             className={cn(
-                'group/cube flex size-16 items-center justify-center overflow-hidden',
+                'group/cube flex size-16 items-center justify-center overflow-clip',
                 '**:data-[cube-face^=inner-]:transition-transform hover:**:data-[cube-face^=inner-]:-translate-y-5',
                 '**:data-[cube-face^=outer-]:transition-transform hover:**:data-[cube-face^=outer-]:-translate-y-5',
                 className,
@@ -19,12 +19,20 @@ function Cube({ className, ...props }: Props) {
 
 function CubeFat() {
     return (
-        <svg width="350" height="350" viewBox="0 0 350 350" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g id="Cube-fat" clipPath="url(#clip0_291_263)">
+        <svg
+            data-slot="cube-fat"
+            width="350"
+            height="350"
+            viewBox="0 0 350 350"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <g id="Cube-fat">
                 <g id="frame">
                     <foreignObject x="0" y="0" width="350" height="350" overflow="visible" data-figma-3d="true">
                         <div style={{ position: 'relative', width: '350px', height: '350px' }}>
                             <div
+                                data-cube="outer"
                                 style={{
                                     position: 'absolute',
                                     left: '0',
@@ -34,7 +42,7 @@ function CubeFat() {
                                     height: '200px',
                                     transformOrigin: '0 0',
                                     transform:
-                                        'matrix(1, 0, 0, 1, 75, 75) translate(50%, 50%) rotateX(-35.25deg) rotateY(45deg) translate(-50%, -50%)',
+                                        'matrix(1, 0, 0, 1, 75, 75) translate(50%, 50%) rotateX(var(--_outer-x,-35.25deg)) rotateY(var(--_outer-y,45deg)) translate(-50%, -50%)',
                                     transformStyle: 'preserve-3d',
                                 }}
                             >
@@ -48,6 +56,7 @@ function CubeFat() {
                                     <g id="Outer"></g>
                                 </svg>
                                 <div
+                                    data-cube-face="outer-front"
                                     style={{
                                         position: 'absolute',
                                         left: '0',
@@ -86,6 +95,7 @@ function CubeFat() {
                                     </svg>
                                 </div>
                                 <div
+                                    data-cube-face="outer-left"
                                     style={{
                                         position: 'absolute',
                                         left: '0',
@@ -123,6 +133,7 @@ function CubeFat() {
                                     </svg>
                                 </div>
                                 <div
+                                    data-cube-face="outer-top"
                                     style={{
                                         position: 'absolute',
                                         left: '0',
@@ -161,6 +172,7 @@ function CubeFat() {
                                     </svg>
                                 </div>
                                 <div
+                                    data-cube-face="shadow"
                                     style={{
                                         position: 'absolute',
                                         left: '0',
@@ -193,6 +205,7 @@ function CubeFat() {
                                     </svg>
                                 </div>
                                 <div
+                                    data-cube-face="outer-bottom"
                                     style={{
                                         position: 'absolute',
                                         left: '0',
@@ -231,6 +244,7 @@ function CubeFat() {
                                     </svg>
                                 </div>
                                 <div
+                                    data-cube-face="outer-back"
                                     style={{
                                         position: 'absolute',
                                         left: '0',
@@ -269,6 +283,7 @@ function CubeFat() {
                                     </svg>
                                 </div>
                                 <div
+                                    data-cube-face="outer-right"
                                     style={{
                                         position: 'absolute',
                                         left: '0',
@@ -318,6 +333,7 @@ function CubeFat() {
                                         transform: 'matrix(1, 0, 0, 1, 21.25, 21.25)',
                                         transformStyle: 'preserve-3d',
                                     }}
+                                    data-cube="inner"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -340,6 +356,7 @@ function CubeFat() {
                                             transform:
                                                 'matrix(1, 0, 0, 1, 0, 0) translateZ(78.75px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
                                         }}
+                                        data-cube-face="inner-front"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -377,6 +394,7 @@ function CubeFat() {
                                             transformOrigin: '0 0',
                                             transform: 'matrix(1, 0, 0, 1, 0, 0) translateZ(-78.75px) rotateY(-90deg)',
                                         }}
+                                        data-cube-face="inner-left"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -415,6 +433,7 @@ function CubeFat() {
                                             transform:
                                                 'matrix(1, 0, 0, 1, 157.5, 0) translateZ(-78.75px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
                                         }}
+                                        data-cube-face="inner-top"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -453,6 +472,7 @@ function CubeFat() {
                                             transform:
                                                 'matrix(1, 0, 0, 1, 0, 157.5) translateZ(78.75px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                                         }}
+                                        data-cube-face="inner-bottom"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -491,6 +511,7 @@ function CubeFat() {
                                             transform:
                                                 'matrix(1, 0, 0, 1, 157.5, 157.5) translateZ(-78.75px) rotateY(-180deg) rotateZ(-90deg)',
                                         }}
+                                        data-cube-face="inner-back"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -529,6 +550,7 @@ function CubeFat() {
                                             transform:
                                                 'matrix(1, 0, 0, 1, 157.5, 157.5) translateZ(78.75px) rotateX(-90deg) rotateY(90deg)',
                                         }}
+                                        data-cube-face="inner-right"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -572,8 +594,15 @@ function CubeFat() {
 
 function CubeThick() {
     return (
-        <svg width="350" height="350" viewBox="0 0 350 350" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g id="Cube-thick" clipPath="url(#clip0_291_280)">
+        <svg
+            data-slot="cube-thick"
+            width="350"
+            height="350"
+            viewBox="0 0 350 350"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <g id="Cube-thick">
                 <g id="Frame">
                     <foreignObject x="0" y="0" width="350" height="350" overflow="visible" data-figma-3d="true">
                         <div style={{ position: 'relative', width: '350px', height: '350px' }}>
@@ -1142,12 +1171,20 @@ function CubeThick() {
 
 function CubeThin() {
     return (
-        <svg width="350" height="350" viewBox="0 0 350 350" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g id="Cube-thin" clipPath="url(#clip0_291_297)">
+        <svg
+            data-slot="cube-thin"
+            width="350"
+            height="350"
+            viewBox="0 0 350 350"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <g id="Cube-thin">
                 <g id="Frame">
                     <foreignObject x="0" y="0" width="350" height="350" overflow="visible" data-figma-3d="true">
                         <div style={{ position: 'relative', width: '350px', height: '350px' }}>
                             <div
+                                data-cube="outer"
                                 style={{
                                     position: 'absolute',
                                     left: '0',
@@ -1182,6 +1219,7 @@ function CubeThin() {
                                         transform:
                                             'matrix(1, 0, 0, 1, 0, 0) translateZ(-50px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
                                     }}
+                                    data-cube-face="outer-front"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -1219,6 +1257,7 @@ function CubeThin() {
                                         transformOrigin: '0 0',
                                         transform: 'matrix(1, 0, 0, 1, 0, 0) translateZ(-100px) rotateY(-90deg)',
                                     }}
+                                    data-cube-face="outer-left"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -1257,6 +1296,7 @@ function CubeThin() {
                                         transform:
                                             'matrix(1, 0, 0, 1, 200, 0) translateZ(-100px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
                                     }}
+                                    data-cube-face="outer-top"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -1295,6 +1335,7 @@ function CubeThin() {
                                         transform:
                                             'matrix(1, 0, 0, 1, 0, 200) translateZ(-50px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                                     }}
+                                    data-cube-face="shadow"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -1327,6 +1368,7 @@ function CubeThin() {
                                         transform:
                                             'matrix(1, 0, 0, 1, 0, 200) translateZ(-50px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                                     }}
+                                    data-cube-face="outer-bottom"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -1365,6 +1407,7 @@ function CubeThin() {
                                         transform:
                                             'matrix(1, 0, 0, 1, 200, 200) translateZ(-100px) rotateY(-180deg) rotateZ(-90deg)',
                                     }}
+                                    data-cube-face="outer-back"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -1403,6 +1446,7 @@ function CubeThin() {
                                         transform:
                                             'matrix(1, 0, 0, 1, 200, 200) translateZ(-50px) rotateX(-90deg) rotateY(90deg)',
                                     }}
+                                    data-cube-face="outer-right"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -1441,6 +1485,7 @@ function CubeThin() {
                                         transform: 'matrix(1, 0, 0, 1, 0, 0)',
                                         transformStyle: 'preserve-3d',
                                     }}
+                                    data-cube="inner"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -1463,6 +1508,7 @@ function CubeThin() {
                                             transform:
                                                 'matrix(1, 0, 0, 1, 0, 0) translateZ(-75px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
                                         }}
+                                        data-cube-face="inner-front"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"

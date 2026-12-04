@@ -158,7 +158,7 @@ function PortfolioSubSkills() {
                     </TabsList>
                     <hr className="-mx-10 -mt-2" />
                     <TabsContent value={'capabilities'}>
-                        <div className='flex gap-0'>
+                        <div className="flex items-center justify-center gap-0">
                             <Cube>
                                 <CubeFat />
                             </Cube>
