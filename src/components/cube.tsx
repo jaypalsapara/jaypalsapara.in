@@ -1,9 +1,11 @@
 import { cn } from 'cn';
-import { ComponentProps } from 'react';
+import { ComponentProps, ReactNode } from 'react';
 
-interface Props extends ComponentProps<'div'> {}
+interface Props extends ComponentProps<'div'> {
+    shadow?: 'onHover' | 'always';
+}
 
-function Cube({ className, ...props }: Props) {
+function Cube({ className, shadow = 'onHover', ...props }: Props) {
     return (
         <div
             className={cn(
@@ -11,6 +13,9 @@ function Cube({ className, ...props }: Props) {
                 '**:data-[cube-face^=inner-]:transition-transform hover:**:data-[cube-face^=inner-]:-translate-y-5',
                 '**:data-[cube-face^=outer-]:transition-transform hover:**:data-[cube-face^=outer-]:-translate-y-5',
                 '**:data-[cube-corner^=outer-]:transition-transform hover:**:data-[cube-corner^=outer-]:-translate-y-5',
+                shadow === 'onHover'
+                    ? '**:data-[cube-face=shadow]:opacity-0 **:data-[cube-face=shadow]:transition-opacity hover:**:data-[cube-face=shadow]:opacity-40'
+                    : '',
                 className,
             )}
             {...props}
@@ -18,7 +23,28 @@ function Cube({ className, ...props }: Props) {
     );
 }
 
-function CubeFat() {
+function CubeContent({
+    children,
+    className,
+    xRay = false,
+}: {
+    children: ReactNode;
+    className?: string;
+    xRay?: boolean;
+}) {
+    return (
+        <g className={cn('scale-80 *:translate-5.25', className)}>
+            {children}
+            {xRay && <rect fill="red" width={'100%'} height={'100%'} />}
+        </g>
+    );
+}
+
+interface CubeProps extends ComponentProps<'svg'> {
+    color?: string;
+}
+
+function CubeFat({ children, color = '#3F81EA', ...props }: CubeProps) {
     return (
         <svg
             data-slot="cube-fat"
@@ -27,6 +53,7 @@ function CubeFat() {
             viewBox="0 0 350 350"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            {...props}
         >
             <g id="Cube-fat">
                 <g id="frame">
@@ -378,9 +405,10 @@ function CubeFat() {
                                                     id="Rectangle 34624836_8"
                                                     width="157.5"
                                                     height="157.5"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
+                                                {children}
                                             </g>
                                         </svg>
                                     </div>
@@ -416,7 +444,7 @@ function CubeFat() {
                                                     id="Rectangle 34624836_9"
                                                     width="157.5"
                                                     height="157.5"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
                                             </g>
@@ -455,7 +483,7 @@ function CubeFat() {
                                                     id="Rectangle 34624836_10"
                                                     width="157.5"
                                                     height="157.5"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
                                             </g>
@@ -494,7 +522,7 @@ function CubeFat() {
                                                     id="Rectangle 34624836_11"
                                                     width="157.5"
                                                     height="157.5"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
                                             </g>
@@ -533,7 +561,7 @@ function CubeFat() {
                                                     id="Rectangle 34624836_12"
                                                     width="157.5"
                                                     height="157.5"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
                                             </g>
@@ -572,7 +600,7 @@ function CubeFat() {
                                                     id="Rectangle 34624836_13"
                                                     width="157.5"
                                                     height="157.5"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
                                             </g>
@@ -593,7 +621,7 @@ function CubeFat() {
     );
 }
 
-function CubeThick() {
+function CubeThick({ children, color = '#3F81EA', ...props }: CubeProps) {
     return (
         <svg
             data-slot="cube-thick"
@@ -602,6 +630,7 @@ function CubeThick() {
             viewBox="0 0 350 350"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            {...props}
         >
             <g id="Cube-thick">
                 <g id="Frame">
@@ -958,6 +987,7 @@ function CubeThick() {
                                                     fill="white"
                                                     fillOpacity="0.8"
                                                 />
+                                                {children}
                                             </g>
                                         </svg>
                                     </div>
@@ -993,7 +1023,7 @@ function CubeThick() {
                                                     id="Rectangle 34624836_9"
                                                     width="78.75"
                                                     height="157.5"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
                                             </g>
@@ -1032,7 +1062,7 @@ function CubeThick() {
                                                     id="Rectangle 34624836_10"
                                                     width="78.75"
                                                     height="157.5"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
                                             </g>
@@ -1071,7 +1101,7 @@ function CubeThick() {
                                                     id="Rectangle 34624836_11"
                                                     width="157.5"
                                                     height="78.75"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
                                             </g>
@@ -1110,7 +1140,7 @@ function CubeThick() {
                                                     id="Rectangle 34624836_12"
                                                     width="157.5"
                                                     height="157.5"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
                                             </g>
@@ -1149,7 +1179,7 @@ function CubeThick() {
                                                     id="Rectangle 34624836_13"
                                                     width="157.5"
                                                     height="78.75"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
                                             </g>
@@ -1170,7 +1200,7 @@ function CubeThick() {
     );
 }
 
-function CubeThin() {
+function CubeThin({ children, color = '#3F81EA', ...props }: CubeProps) {
     return (
         <svg
             data-slot="cube-thin"
@@ -1179,6 +1209,7 @@ function CubeThin() {
             viewBox="0 0 350 350"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            {...props}
         >
             <g id="Cube-thin">
                 <g id="Frame">
@@ -1530,9 +1561,10 @@ function CubeThin() {
                                                     id="Rectangle 34624836_8"
                                                     width="200"
                                                     height="200"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.95"
                                                 />
+                                                {children}
                                             </g>
                                         </svg>
                                     </div>
@@ -1551,9 +1583,9 @@ function CubeThin() {
     );
 }
 
-function CubeFatTrans() {
+function CubeFatTrans({ children, color = '#3F81EA', ...props }: CubeProps) {
     return (
-        <svg width="350" height="505" viewBox="0 0 350 505" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="350" height="505" viewBox="0 0 350 505" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
             <g id="Cube-fat-trans">
                 <foreignObject x="0" y="0" width="350" height="505" overflow="visible" data-figma-3d="true">
                     <div style={{ position: 'relative', width: '350px', height: '505px' }}>
@@ -2805,9 +2837,10 @@ function CubeFatTrans() {
                                                     id="Rectangle 34624836_8"
                                                     width="157.5"
                                                     height="157.5"
-                                                    fill="#3F81EA"
+                                                    fill={color}
                                                     fillOpacity="0.8"
                                                 />
+                                                {children}
                                             </g>
                                         </svg>
                                     </div>
@@ -2821,4 +2854,4 @@ function CubeFatTrans() {
     );
 }
 
-export { Cube, CubeFat, CubeFatTrans, CubeThick, CubeThin };
+export { Cube, CubeFat, CubeFatTrans, CubeThick, CubeThin, CubeContent };

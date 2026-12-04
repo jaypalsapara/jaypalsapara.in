@@ -188,6 +188,9 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@thesvg/react':
+        specifier: ^4.1.0
+        version: 4.1.0(react@19.3.1)
       '@vercel/config':
         specifier: ^0.15.1
         version: 0.15.1
@@ -1047,6 +1050,12 @@ packages:
 
   '@tailwindcss/turbopack@4.3.5':
     resolution: {integrity: sha512-0f0rOTyz4yGtPzpSiIP3ppAaYtMnQbGnEsHPGK4Yy8wNbE4xZWlNPjWtD6oyXvQZTg2N0XF4BZEhfsgvJe889g==}
+
+  '@thesvg/react@4.1.0':
+    resolution: {integrity: sha512-K/pK21nG+K0yTx1iRdWLoR90PRGGiG7B2vaqKnitef5ta3CKJL5nObpSiOSPXl55GgrxWs7Z3joBNG6W0BCnbw==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      react: '>=18'
 
   '@ts-morph/common@0.29.1':
     resolution: {integrity: sha512-P6hGYQ+taPsxmoY4svs0uFNiaLdOPDE+F5FqTBwoA76x8HmEggQXbEhSo78ZsyrGzUxbQfdr/5P7lHYUHF0r2Q==}
@@ -2926,6 +2935,10 @@ snapshots:
       '@tailwindcss/node': 4.3.5
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
+
+  '@thesvg/react@4.1.0(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
 
   '@ts-morph/common@0.29.1':
     dependencies:

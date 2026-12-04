@@ -1,10 +1,11 @@
 'use client';
 
-import { Cube, CubeFat, CubeFatTrans, CubeThick, CubeThin } from '@/components/cube';
+import { Cube, CubeContent, CubeFat, CubeFatTrans, CubeThick, CubeThin } from '@/components/cube';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Wrapper } from '@/components/wrapper';
 import { handleSmoothJump } from '@/lib/helper';
 import { clamp } from '@/lib/utils';
+import { Laravel } from '@thesvg/react';
 import { cn } from 'cn';
 import {
     ComponentProps,
@@ -160,16 +161,24 @@ function PortfolioSubSkills() {
                     <TabsContent value={'capabilities'}>
                         <div className="flex items-center justify-center gap-0">
                             <Cube>
-                                <CubeFatTrans />
+                                <CubeFatTrans color="transparant" >
+                                    <CubeContent>
+                                        <Laravel />
+                                    </CubeContent>
+                                </CubeFatTrans>
                             </Cube>
                             <Cube>
-                                <CubeFat />
+                                <CubeFat  color="#FF2D20"/>
                             </Cube>
                             <Cube>
-                                <CubeThick />
+                                <CubeThick color="#FF2D20">
+                                    <CubeContent>
+                                        <Laravel />
+                                    </CubeContent>
+                                </CubeThick>
                             </Cube>
                             <Cube>
-                                <CubeThin />
+                                <CubeThin color="#FF2D20" />
                             </Cube>
                         </div>
                     </TabsContent>
