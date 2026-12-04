@@ -1,6 +1,6 @@
 'use client';
 
-import { Cube, CubeFat, CubeThick, CubeThin } from '@/components/cube';
+import { Cube, CubeFat, CubeFatTrans, CubeThick, CubeThin } from '@/components/cube';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Wrapper } from '@/components/wrapper';
 import { handleSmoothJump } from '@/lib/helper';
@@ -159,6 +159,9 @@ function PortfolioSubSkills() {
                     <hr className="-mx-10 -mt-2" />
                     <TabsContent value={'capabilities'}>
                         <div className="flex items-center justify-center gap-0">
+                            <Cube>
+                                <CubeFatTrans />
+                            </Cube>
                             <Cube>
                                 <CubeFat />
                             </Cube>
