@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react';
+import { ComponentProps, PropsWithChildren } from 'react';
 
 export const cubeVariants = ['fat', 'thick', 'thin', 'trans'] as const;
 
@@ -218,7 +218,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                 width: 200,
                 height: 200,
                 transform:
-                    'matrix(1, 0, 0, 1, 110.5, 95.5) translate(50%, 50%) rotateX(-35.25deg) rotateY(45deg) translate(-50%, -50%)',
+                    'matrix(1, 0, 0, 1, 110.5, 95.5) translate(50%, 50%) rotateX(var(--_outer-x,-35.25deg)) rotateY(var(--_outer-y,45deg)) translate(-50%, -50%)',
             },
             faces: [
                 face(
@@ -359,7 +359,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                 width: 200,
                 height: 200,
                 transform:
-                    'matrix(1, 0, 0, 1, 128, 106) translate(50%, 50%) rotateX(-35.25deg) rotateY(45deg) translate(-50%, -50%)',
+                    'matrix(1, 0, 0, 1, 128, 106) translate(50%, 50%) rotateX(var(--_outer-x,-35.25deg)) rotateY(var(--_outer-y,45deg)) translate(-50%, -50%)',
             },
             faces: [
                 face(
@@ -573,14 +573,14 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
     },
 };
 
-interface Props {
+interface Props extends ComponentProps<'svg'> {
     variant?: CubeVariant;
 }
 
-function Cube({ variant = 'fat' }: Props) {
+function Cube({ variant = 'fat', style }: Props) {
     const config = cubeConfig[variant];
     return (
-        <CubeBase config={config}>
+        <CubeBase config={config} style={style}>
             <CubeOuter config={config}>
                 <CubeInner config={config} />
             </CubeOuter>
@@ -588,7 +588,7 @@ function Cube({ variant = 'fat' }: Props) {
     );
 }
 
-function CubeBase({ config, children }: PropsWithChildren & { config: variantConfig }) {
+function CubeBase({ config, children, style, className }: ComponentProps<'svg'> & { config: variantConfig }) {
     return (
         <svg
             data-slot="cube"
@@ -597,7 +597,8 @@ function CubeBase({ config, children }: PropsWithChildren & { config: variantCon
             viewBox={`0 0 ${config.width} ${config.height}`}
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="**:transition-all"
+            className={className}
+            style={style}
         >
             <g id={`cube`}>
                 <g id="frame">
