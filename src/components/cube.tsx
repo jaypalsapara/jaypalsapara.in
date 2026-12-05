@@ -1,4 +1,23 @@
 import { PropsWithChildren } from 'react';
+
+export const cubeVariants = ['fat', 'thick', 'thin', 'trans'] as const;
+
+type strokeProps = {
+    width: number;
+    color: string;
+    opacity: number;
+    dash?: string;
+};
+
+const defaultStroke: strokeProps = {
+    width: 6,
+    color: '#000',
+    opacity: 1,
+};
+
+const trashStroke: strokeProps = { ...defaultStroke, opacity: 0.2, dash: '12 12' };
+const cornerStroke: strokeProps = defaultStroke;
+
 type faceProps = {
     name: string;
     width: number;
@@ -6,8 +25,9 @@ type faceProps = {
     transform: string;
     fill: string;
     opacity: number;
-    stroke?: boolean;
+    stroke?: strokeProps;
     shadow?: boolean;
+    corner?: strokeProps;
 };
 
 const face = (
@@ -17,7 +37,7 @@ const face = (
     transform: string,
     fill: string,
     opacity: number,
-    options: Pick<faceProps, 'stroke' | 'shadow'> = {},
+    options: Pick<faceProps, 'stroke' | 'shadow' | 'corner'> = {},
 ): faceProps => ({
     name,
     width,
@@ -34,7 +54,7 @@ type cubeMatrixProps = {
     transform: string;
 };
 
-type CubeVariant = 'fat' | 'thick' | 'thin' | 'trans';
+export type CubeVariant = (typeof cubeVariants)[number];
 
 type variantConfig = {
     width: number;
@@ -68,7 +88,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) translateZ(100px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
                     '#fff',
                     0.05,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-left',
@@ -77,7 +97,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) translateZ(-100px) rotateY(-90deg)',
                     '#808080',
                     0.3,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-top',
@@ -86,7 +106,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 200, 0) translateZ(-100px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
                     '#FAFAFA',
                     0.4,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'shadow',
@@ -95,7 +115,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 200) translateZ(100px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                     '#000',
                     1,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-bottom',
@@ -104,7 +124,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 200) translateZ(100px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                     '#D9D9D9',
                     0.2,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-back',
@@ -113,7 +133,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 200, 200) translateZ(-100px) rotateY(-180deg) rotateZ(-90deg)',
                     '#D9D9D9',
                     0.2,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-right',
@@ -122,7 +142,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 200, 200) translateZ(100px) rotateX(-90deg) rotateY(90deg)',
                     '#D9D9D9',
                     0.2,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
             ],
         },
@@ -140,7 +160,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) translateZ(78.75px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'inner-left',
@@ -149,7 +169,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) translateZ(-78.75px) rotateY(-90deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'inner-top',
@@ -158,7 +178,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 157.5, 0) translateZ(-78.75px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'inner-bottom',
@@ -167,7 +187,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 157.5) translateZ(78.75px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'inner-back',
@@ -176,7 +196,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 157.5, 157.5) translateZ(-78.75px) rotateY(-180deg) rotateZ(-90deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'inner-right',
@@ -185,7 +205,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 157.5, 157.5) translateZ(78.75px) rotateX(-90deg) rotateY(90deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
             ],
         },
@@ -208,7 +228,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
                     '#fff',
                     0.05,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-left',
@@ -217,7 +237,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) translateZ(-100px) rotateY(-90deg)',
                     '#808080',
                     0.3,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-top',
@@ -226,7 +246,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 200, 0) translateZ(-100px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
                     '#FAFAFA',
                     0.4,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'shadow',
@@ -235,7 +255,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 200) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                     '#000',
                     1,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-bottom',
@@ -244,7 +264,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 200) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                     '#D9D9D9',
                     0.2,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-back',
@@ -253,7 +273,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 200, 200) translateZ(-100px) rotateY(-180deg) rotateZ(-90deg)',
                     '#D9D9D9',
                     0.2,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-right',
@@ -262,7 +282,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 200, 200) rotateX(-90deg) rotateY(90deg)',
                     '#D9D9D9',
                     0.2,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
             ],
         },
@@ -281,7 +301,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
                     '#fff',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'inner-left',
@@ -290,7 +310,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) translateZ(-78.75px) rotateY(-90deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'inner-top',
@@ -299,7 +319,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 157.5, 0) translateZ(-78.75px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'inner-bottom',
@@ -308,7 +328,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 157.5) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'inner-back',
@@ -317,7 +337,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 157.5, 157.5) translateZ(-78.75px) rotateY(-180deg) rotateZ(-90deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'inner-right',
@@ -326,7 +346,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 157.5, 157.5) rotateX(-90deg) rotateY(90deg)',
                     'red',
                     0.8,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
             ],
         },
@@ -349,7 +369,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) translateZ(-50px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
                     '#fff',
                     0.05,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-left',
@@ -358,7 +378,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) translateZ(-100px) rotateY(-90deg)',
                     '#808080',
                     0.3,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-top',
@@ -367,7 +387,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 200, 0) translateZ(-100px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
                     '#D9D9D9',
                     0.4,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'shadow',
@@ -376,7 +396,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 200) translateZ(-50px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                     '#000',
                     1,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-bottom',
@@ -385,7 +405,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 200) translateZ(-50px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
                     '#D9D9D9',
                     0.2,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-back',
@@ -394,7 +414,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 200, 200) translateZ(-100px) rotateY(-180deg) rotateZ(-90deg)',
                     '#D9D9D9',
                     0.2,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
                 face(
                     'outer-right',
@@ -403,7 +423,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 200, 200) translateZ(-50px) rotateX(-90deg) rotateY(90deg)',
                     '#D9D9D9',
                     0.2,
-                    { stroke: true },
+                    { stroke: defaultStroke },
                 ),
             ],
         },
@@ -421,7 +441,132 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
                     'matrix(1, 0, 0, 1, 0, 0) translateZ(-75px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
                     'red',
                     0.95,
-                    { stroke: true },
+                    { stroke: defaultStroke },
+                ),
+            ],
+        },
+    },
+    trans: {
+        width: 350,
+        height: 350,
+        outer: {
+            container: {
+                width: 200,
+                height: 200,
+                transform:
+                    'matrix(1, 0, 0, 1, 75, 75) translate(50%, 50%) rotateX(var(--_outer-x,-35.25deg)) rotateY(var(--_outer-y,45deg)) translate(-50%, -50%)',
+            },
+            faces: [
+                face(
+                    'outer-front',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 0, 0) translateZ(100px) rotateX(-180deg) rotateY(-180deg) rotateZ(-180deg)',
+                    '#fff',
+                    0.05,
+                    { stroke: trashStroke },
+                ),
+                face(
+                    'outer-front',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 100, 0) translateZ(100px) rotateY(-90deg)',
+                    'transparent',
+                    1,
+                    { corner: cornerStroke },
+                ),
+                face(
+                    'outer-left',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 0, 0) translateZ(-100px) rotateY(-90deg)',
+                    '#808080',
+                    0.3,
+                    { stroke: trashStroke },
+                ),
+                face('outer-left', 200, 200, 'matrix(1, 0, 0, 1, 0, 0)', 'transparent', 1, { corner: cornerStroke }),
+                face(
+                    'outer-top',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 200, 0) translateZ(-100px) rotateX(-90deg) rotateY(-180deg) rotateZ(-90deg)',
+                    '#FAFAFA',
+                    0.4,
+                    { stroke: trashStroke },
+                ),
+                face('outer-top', 200, 200, 'matrix(1, 0, 0, 1, 0, 0) rotateZ(-90deg)', 'transparent', 1, {
+                    corner: cornerStroke,
+                }),
+                face(
+                    'shadow',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 0, 200) translateZ(100px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                    '#000',
+                    1,
+                    { stroke: trashStroke },
+                ),
+                face(
+                    'outer-bottom',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 0, 200) translateZ(100px) rotateX(90deg) rotateY(180deg) rotateZ(-180deg)',
+                    '#D9D9D9',
+                    0.2,
+                    { stroke: trashStroke },
+                ),
+                face('outer-botom', 200, 200, 'matrix(1, 0, 0, 1, 0, 200) rotateZ(-90deg)', 'transparent', 1, {
+                    corner: cornerStroke,
+                }),
+                face(
+                    'outer-back',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 200, 200) translateZ(-100px) rotateY(-180deg) rotateZ(-90deg)',
+                    '#D9D9D9',
+                    0.2,
+                    { stroke: trashStroke },
+                ),
+                face(
+                    'outer-back',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 100, 0) translateZ(-100px) rotateY(-90deg)',
+                    'transparent',
+                    1,
+                    {
+                        corner: cornerStroke,
+                    },
+                ),
+                face(
+                    'outer-right',
+                    200,
+                    200,
+                    'matrix(1, 0, 0, 1, 200, 200) translateZ(100px) rotateX(-90deg) rotateY(90deg)',
+                    '#D9D9D9',
+                    0.2,
+                    { stroke: trashStroke },
+                ),
+                face('outer-right', 200, 200, 'matrix(1, 0, 0, 1, 200, 0)', 'transparent', 1, {
+                    corner: cornerStroke,
+                }),
+            ],
+        },
+        inner: {
+            container: {
+                width: 157.5,
+                height: 157.5,
+                transform: 'matrix(1, 0, 0, 1, 21.25, 21.25)',
+            },
+            faces: [
+                face(
+                    'inner-front',
+                    157.5,
+                    157.5,
+                    'matrix(1, 0, 0, 1, 0, 0) translate(50%, 50%) rotateX(-180deg) rotateY(-135deg) rotateZ(-180deg) scaleY(1.225) translate(-50%, -50%)',
+                    'red',
+                    0.8,
+                    {},
                 ),
             ],
         },
@@ -452,6 +597,7 @@ function CubeBase({ config, children }: PropsWithChildren & { config: variantCon
             viewBox={`0 0 ${config.width} ${config.height}`}
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            className="**:transition-all"
         >
             <g id={`cube`}>
                 <g id="frame">
@@ -502,9 +648,13 @@ function CubeOuter({ config, children }: PropsWithChildren & { config: variantCo
                 >
                     <g id="outer"></g>
                 </svg>
-                {config.outer.faces.map((face) => (
-                    <CubeFace key={`face-${face.name}`} config={face} />
-                ))}
+                {config.outer.faces.map((face) =>
+                    face.corner ? (
+                        <CubeFaceCorner key={`corner-face-${face.name}`} config={face} />
+                    ) : (
+                        <CubeFace key={`face-${face.name}`} config={face} />
+                    ),
+                )}
                 {children}
             </div>
         </div>
@@ -574,9 +724,11 @@ function CubeFace({ config, children }: PropsWithChildren & { config: faceProps 
                         <rect
                             width={config.width}
                             height={config.height}
-                            stroke="black"
-                            strokeWidth="6"
+                            stroke={config.stroke.color}
+                            strokeWidth={config.stroke.width}
                             strokeLinejoin="bevel"
+                            strokeOpacity={config.stroke.opacity}
+                            strokeDasharray={config.stroke.dash}
                         />
                     )}
                     <rect
@@ -589,6 +741,151 @@ function CubeFace({ config, children }: PropsWithChildren & { config: faceProps 
                     {children}
                 </g>
             </svg>
+        </div>
+    );
+}
+
+function CubeFaceCorner({ config }: { config: faceProps }) {
+    return (
+        <div
+            data-cube-corner={config.name}
+            style={{
+                position: 'absolute',
+                left: '0',
+                top: '0',
+                margin: '0',
+                width: `${config.width}px`,
+                height: `${config.height}px`,
+                transformOrigin: '0 0',
+                transform: config.transform,
+                transformStyle: 'preserve-3d',
+            }}
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={config.width}
+                height={config.height}
+                overflow="visible"
+                style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+            >
+                <g id={`corner-${config.name}`}></g>
+            </svg>
+            <div
+                style={{
+                    position: 'absolute',
+                    left: '0',
+                    top: '0',
+                    margin: '0',
+                    width: '18.75px',
+                    height: '18.75px',
+                    transformOrigin: '0 0',
+                    transform: 'matrix(1, 0, 0, 1, 0, 0) translateZ(-100px) rotateY(-90deg)',
+                }}
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18.75"
+                    height="18.75"
+                    overflow="visible"
+                    style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                >
+                    <path
+                        id="top-left"
+                        d="M0 18.75V0L18.75 0"
+                        strokeWidth={config.corner?.width || 6}
+                        strokeLinejoin="bevel"
+                        stroke={config.corner?.color || 'black'}
+                        strokeOpacity={config.corner?.opacity || 1}
+                    />
+                </svg>
+            </div>
+            <div
+                style={{
+                    position: 'absolute',
+                    left: '0',
+                    top: '0',
+                    margin: '0',
+                    width: '18.75px',
+                    height: '18.75px',
+                    transformOrigin: '0 0',
+                    transform: 'matrix(1, 0, 0, 1, 0, 0) translateZ(100px) rotateY(-90deg) rotateZ(90deg)',
+                }}
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18.75"
+                    height="18.75"
+                    overflow="visible"
+                    style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                >
+                    <path
+                        id="top-right"
+                        d="M0 18.75V0L18.75 0"
+                        strokeWidth={config.corner?.width || 6}
+                        strokeLinejoin="bevel"
+                        stroke={config.corner?.color || 'black'}
+                        strokeOpacity={config.corner?.opacity || 1}
+                    />
+                </svg>
+            </div>
+            <div
+                style={{
+                    position: 'absolute',
+                    left: '0',
+                    top: '0',
+                    margin: '0',
+                    width: '18.75px',
+                    height: '18.75px',
+                    transformOrigin: '0 0',
+                    transform: 'matrix(1, 0, 0, 1, 0, 200) translateZ(100px) rotateY(-90deg) rotateZ(180deg)',
+                }}
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18.75"
+                    height="18.75"
+                    overflow="visible"
+                    style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                >
+                    <path
+                        id="bottom-right"
+                        d="M0 18.75V0L18.75 0"
+                        strokeWidth={config.corner?.width || 6}
+                        strokeLinejoin="bevel"
+                        stroke={config.corner?.color || 'black'}
+                        strokeOpacity={config.corner?.opacity || 1}
+                    />
+                </svg>
+            </div>
+            <div
+                style={{
+                    position: 'absolute',
+                    left: '0',
+                    top: '0',
+                    margin: '0',
+                    width: '18.75px',
+                    height: '18.75px',
+                    transformOrigin: '0 0',
+                    transform: 'matrix(1, 0, 0, 1, 0, 200) translateZ(-100px) rotateY(-90deg) rotateZ(-90deg)',
+                }}
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18.75"
+                    height="18.75"
+                    overflow="visible"
+                    style={{ position: 'absolute', left: '0', top: '0', overflow: 'visible' }}
+                >
+                    <path
+                        id="bottom-left"
+                        d="M0 18.75V0L18.75 0"
+                        strokeWidth={config.corner?.width || 6}
+                        strokeLinejoin="bevel"
+                        stroke={config.corner?.color || 'black'}
+                        strokeOpacity={config.corner?.opacity || 1}
+                    />
+                </svg>
+            </div>
         </div>
     );
 }
