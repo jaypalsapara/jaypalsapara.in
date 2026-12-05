@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { ComponentProps, PropsWithChildren } from 'react';
 
 export const cubeVariants = ['fat', 'thick', 'thin', 'trans'] as const;
@@ -575,6 +576,7 @@ const cubeConfig: Record<CubeVariant, variantConfig> = {
 
 interface Props extends ComponentProps<'svg'> {
     variant?: CubeVariant;
+    visibleShadowOn?: 'auto' | 'hover';
 }
 
 function Cube({ variant = 'fat', style }: Props) {
@@ -588,7 +590,13 @@ function Cube({ variant = 'fat', style }: Props) {
     );
 }
 
-function CubeBase({ config, children, style, className }: ComponentProps<'svg'> & { config: variantConfig }) {
+function CubeBase({
+    config,
+    children,
+    style,
+    visibleShadowOn = 'auto',
+    className,
+}: ComponentProps<'svg'> & Pick<Props, 'visibleShadowOn'> & { config: variantConfig }) {
     return (
         <svg
             data-slot="cube"
@@ -597,7 +605,18 @@ function CubeBase({ config, children, style, className }: ComponentProps<'svg'> 
             viewBox={`0 0 ${config.width} ${config.height}`}
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className={className}
+            className={cn(
+                'group/cube',
+                '**:transition-all',
+                'hover:**:data-[cube-face^=inner-]:-translate-y-5',
+                'hover:**:data-[cube-face^=outer-]:-translate-y-5',
+                'hover:**:data-[cube-corner^=outer-]:-translate-y-5',
+                visibleShadowOn === 'hover'
+                    ? '**:data-[cube-face=shadow]:opacity-0 **:data-[cube-face=shadow]:transition-opacity hover:**:data-[cube-face=shadow]:opacity-40'
+                    : '',
+                className,
+            )}
+            overflow={'visible'}
             style={style}
         >
             <g id={`cube`}>

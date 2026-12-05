@@ -16,6 +16,7 @@ export default function Ui({}: Props) {
         <div className="flex flex-col items-center gap-10 p-12">
             <Cube
                 variant={cubeVariant}
+                visibleShadowOn="hover"
                 style={
                     {
                         '--_outer-x': outerX + 'deg',
