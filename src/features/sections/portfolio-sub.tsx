@@ -1,6 +1,7 @@
 'use client';
 
-import { Cube, CubeContent, CubeFat, CubeFatTrans, CubeThick, CubeThin } from '@/components/cube';
+import { Cube, CubeContent, CubeFat, CubeFatTrans, CubeShape, CubeThick, CubeThin } from '@/components/cube-ref';
+import { Noise } from '@/components/noise';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Wrapper } from '@/components/wrapper';
 import { handleSmoothJump } from '@/lib/helper';
@@ -141,7 +142,8 @@ function PortfolioSubSection({
 function PortfolioSubSkills() {
     return (
         <PortfolioSubSection listItem={{ fragment: 'skill', lable: 'Skills' }}>
-            <div className="max-w-3xl">
+            <div className="flex max-w-3xl flex-col gap-4">
+                <p className="text-sm font-medium tracking-[-0.01em] text-brand">Skills</p>
                 <h2 className="text-2xl/[1.3] font-medium tracking-[-0.02em] text-pretty">
                     Possess skills in both creative and technical areas{' '}
                     <span className="text-muted-foreground">and offer reliable services.</span>
@@ -159,28 +161,7 @@ function PortfolioSubSkills() {
                     </TabsList>
                     <hr className="-mx-10 -mt-2" />
                     <TabsContent value={'capabilities'}>
-                        <div className="flex items-center justify-center gap-0">
-                            <Cube>
-                                <CubeFatTrans color="transparant" >
-                                    <CubeContent>
-                                        <Laravel />
-                                    </CubeContent>
-                                </CubeFatTrans>
-                            </Cube>
-                            <Cube>
-                                <CubeFat  color="#FF2D20"/>
-                            </Cube>
-                            <Cube>
-                                <CubeThick color="#FF2D20">
-                                    <CubeContent>
-                                        <Laravel />
-                                    </CubeContent>
-                                </CubeThick>
-                            </Cube>
-                            <Cube>
-                                <CubeThin color="#FF2D20" />
-                            </Cube>
-                        </div>
+                        <div className="flex items-center justify-center gap-0"></div>
                     </TabsContent>
                 </Tabs>
             </div>
@@ -192,18 +173,22 @@ function PortfolioSubInfo() {
     return (
         <PortfolioSubSection listItem={{ fragment: 'info', lable: 'Information' }}>
             <div className="flex max-w-3xl flex-col gap-4">
+                <p className="text-sm font-medium tracking-[-0.01em] text-brand">Information</p>
                 <h2 className="text-2xl/[1.3] font-medium tracking-[-0.02em] text-pretty">
                     Jaypal Sapara is a developer, based in Gujarat, India.{' '}
                     <span className="text-foreground/50">His work spans web and mobile applications.</span>
                 </h2>
-                <p className="text-base/normal tracking-[-0.02em] text-foreground/65">
+                <p className="max-w-[60ch] text-base/normal tracking-[-0.02em] text-foreground/65">
                     Over the years, he has worked with companies, startups, and clients to turn ideas into reliable
                     digital products. He helps businesses strengthen their digital presence, streamline processes, reach
                     new customers, and build products ready to grow.
                 </p>
             </div>
-            <div className="-mx-10 aspect-3/2 bg-muted"></div>
-            <div className="flex max-w-3xl flex-col gap-4 text-base/normal tracking-[-0.02em] text-foreground/65">
+            <div className="relative -mx-10 aspect-3/2 bg-muted">
+                <Noise />
+                <img src="https://picsum.photos/300/200" alt="" className="size-full object-cover" />
+            </div>
+            <div className="flex max-w-[60ch] flex-col gap-4 text-base/normal tracking-[-0.02em] text-foreground/65">
                 <p>
                     <span>His experience covers SaaS, CMS, e-commerce, directories, blogs, REST APIs</span>, and custom
                     web applications. He works on both new products and existing codebases, from building from scratch
