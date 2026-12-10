@@ -8,13 +8,8 @@ import Provider from '@/components/provider';
 const timeless = localFont({
     src: [
         {
-            path: '../assets/fonts/TimelessSans-SansRegular.woff2',
-            weight: '400',
-            style: 'normal',
-        },
-        {
-            path: '../assets/fonts/TimelessSans-SansMedium.woff2',
-            weight: '500',
+            path: '../assets/fonts/TimelessSansVF.woff2',
+            weight: '420 500',
             style: 'normal',
         },
     ],
@@ -23,6 +18,10 @@ const timeless = localFont({
         {
             prop: 'font-feature-settings',
             value: "'ss02' 1, 'ss03' 1, 'ss04' 1, 'ss05' 1, 'ss07' 1, 'ss09' 1",
+        },
+        {
+            prop: 'font-variation-settings',
+            value: "'STYL' 100",
         },
     ],
 });

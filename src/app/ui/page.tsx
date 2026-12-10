@@ -1,65 +1,35 @@
-'use client';
-
-import { Cube, CubeVariant, cubeVariants } from '@/components/cube';
-import { Slider } from '@/components/ui/slider';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { CSSProperties, useState } from 'react';
+import { typeset } from '@/components/typography';
+import { cn } from 'cn';
 
 interface Props {}
 
 export default function Ui({}: Props) {
-    const [cubeVariant, setCubeVariant] = useState<CubeVariant>('fat');
-    const [outerX, setOuterX] = useState<number>(-35.25);
-    const [outerY, setOuterY] = useState<number>(45);
-
     return (
-        <div className="flex flex-col items-center gap-10 p-12">
-            <Cube
-                variant={cubeVariant}
-                visibleShadowOn="hover"
-                style={
-                    {
-                        '--_outer-x': outerX + 'deg',
-                        '--_outer-y': outerY + 'deg',
-                    } as CSSProperties
-                }
-            />
-            <Tabs defaultValue={cubeVariants[0]} onValueChange={setCubeVariant}>
-                <TabsList>
-                    {cubeVariants.map((v) => (
-                        <TabsTrigger key={`var-${v}`} value={v}>
-                            {v}
-                        </TabsTrigger>
-                    ))}
-                </TabsList>
-            </Tabs>
-            <div className="flex flex-col gap-4 text-sm">
-                <div className="flex w-md flex-col gap-2">
-                    <label htmlFor="" className="text-nowrap tabular-nums">
-                        Outer X <span className="font-medium">({outerX} deg)</span>
-                    </label>
-                    <Slider
-                        defaultValue={outerX}
-                        value={outerX}
-                        min={-360}
-                        max={360}
-                        step={0.25}
-                        onValueChange={(x) => setOuterX(x as number)}
-                    />
-                </div>
-                <div className="flex w-md flex-col gap-2">
-                    <label htmlFor="" className="text-nowrap tabular-nums">
-                        Outer Y <span className="font-medium">({outerY} deg)</span>
-                    </label>
-                    <Slider
-                        defaultValue={outerY}
-                        value={outerY}
-                        min={-360}
-                        max={360}
-                        step={0.25}
-                        onValueChange={(y) => setOuterY(y as number)}
-                    />
-                </div>
+        <div className="flex max-w-[70ch] flex-col p-12">
+            <h1 className={cn(typeset({ size: 'h1' }))}>Laravel helps you build and scale ambitious applications.</h1>
+            <h2 className={cn(typeset({ size: 'h2' }))}>Laravel helps you build and scale ambitious applications.</h2>
+            <h3 className={cn(typeset({ size: 'h3' }))}>Laravel helps you build and scale ambitious applications.</h3>
+            <h4 className={cn(typeset({ size: 'h4' }))}>Laravel helps you build and scale ambitious applications.</h4>
+            <div className="space-y-2">
+                <p className={cn(typeset({ size: 'lead' }))}>
+                    Keep routing, controllers, middleware, authorization, and data loading on your backend. Controllers
+                    return a page name and its props, and Inertia renders the component.
+                </p>
+                <p className={cn(typeset())}>
+                    Keep routing, controllers, middleware, authorization, and data loading on your backend. Controllers
+                    return a page name and its props, and Inertia renders the component.
+                </p>
+                <p className={cn(typeset({ size: 'paragraph' }))}>
+                    Keep routing, controllers, middleware, authorization, and data loading on your backend. Controllers
+                    return a page name and its props, and Inertia renders the component.
+                </p>
+                <p className={cn(typeset({ size: 'caption' }))}>
+                    Keep routing, controllers, middleware, authorization, and data loading on your backend. Controllers
+                    return a page name and its props, and Inertia renders the component.
+                </p>
+                <a href="" className={typeset({ variant: 'link' })}>
+                    Link
+                </a>
             </div>
         </div>
     );
