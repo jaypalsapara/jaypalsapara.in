@@ -17,7 +17,7 @@ const timeless = localFont({
     declarations: [
         {
             prop: 'font-feature-settings',
-            value: "'ss02' 1, 'ss03' 1, 'ss04' 1, 'ss05' 1, 'ss07' 1, 'ss09' 1",
+            value: "'ss02' 1, 'ss03' 1, 'ss04' 1, 'ss05' 1, 'ss06' 0, 'ss08' 1, 'ss09' 1",
         },
         {
             prop: 'font-variation-settings',

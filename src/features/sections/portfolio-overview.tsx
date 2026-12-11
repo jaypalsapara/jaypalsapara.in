@@ -3,9 +3,7 @@ import { wrapperVariant } from '@/components/wrapper';
 import { cn } from 'cn';
 import {
     BriefcaseBusiness,
-    CheckCheck,
     CircleCheck,
-    Crown,
     FaceSlightlySmiling,
     LucideIcon,
     PackageCheck,
