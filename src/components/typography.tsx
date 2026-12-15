@@ -14,7 +14,7 @@ export const typeset = cva('text-pretty', {
             link: 'cursor-pointer underline decoration-foreground/20 decoration-1 underline-offset-[0.3em] transition-colors duration-150 hover:decoration-foreground',
         },
         size: {
-            h1: 'mb-6 text-[2rem]/[1.2] font-medium tracking-[-0.03em] text-balance',
+            h1: 'mb-6 text-[2rem]/[1.2] font-medium tracking-[-0.04em] text-balance',
             h2: 'mb-4 text-2xl/[1.3] font-medium tracking-[-0.02em] text-balance',
             h3: 'mb-2 text-lg/[1.4] font-medium tracking-[-0.02em] text-balance',
             h4: 'mb-1.25 text-base/normal font-medium tracking-[-0.02em] text-balance',

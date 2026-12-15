@@ -12,14 +12,14 @@ interface Props {
 function PortfolioHero({ className }: Props) {
     return (
         <section className={cn(wrapperVariant({ className: 'flex flex-col pt-52 pb-24' }), className)}>
-            <DisplayText className="mb-10 text-4xl/[1.2]">
+            <DisplayText className="mb-12 text-4xl/[1.2]">
                 Jaypal helps you build and scale <br className="hidden md:block" /> ambitious applications.
             </DisplayText>
 
-            <div className="max-w-[60ch] space-y-5">
+            <div className="max-w-[60ch] space-y-8">
                 <LeadText tone={'muted'}>
                     He designs and develops web applications that drive results. His experience covers SaaS, CMS,
-                    E-commerce, Directories, Blogs, REST APIs, and Customs projects.
+                    e-commerce, directories, blogs, REST APIs, and custom projects.
                 </LeadText>
                 <LeadText tone={'muted'}>
                     Works for the full-stack applications of tomorrow with an efficient and modern stack:{' '}
