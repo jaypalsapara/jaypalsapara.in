@@ -1,4 +1,3 @@
-import { getCldImageUrl } from 'next-cloudinary';
 import { Noise } from '@/components/noise';
 import { buttonVariants } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -8,7 +7,7 @@ import { ArrowRight, Globe, Lock } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Text, TitleText } from '@/components/typography';
+import { Text, TextLink, TitleText, typeset } from '@/components/typography';
 
 interface Props {
     className?: string;
@@ -21,33 +20,36 @@ function PortfolioFeaturedProjects({ className }: Props) {
                 title="Bet Fqri"
                 description="Developed a comprehensive Admin Panel and CMS for managing a spiritual content platform."
                 href=""
-                image={getCldImageUrl({
-                    width: 1920,
-                    height: 1080,
-                    src: 'images/projects/bet-fqri/thumbnail-cover',
-                })}
+                image={{
+                    src: 'images/projects/bet-fqri/thumbnail-cover.jpg',
+                    width: 2036,
+                    height: 2036,
+                    color: '#bfdbff',
+                }}
                 live="https://bet-fqri.com/"
             />
             <FeaturedProjectCard
                 title="Yellow Pages California"
-                description="Developed a comprehensive Admin Panel and CMS for managing a spiritual content platform. "
+                description="A modern online business directory platform built to help users discover trusted local businesses and services across California."
                 href=""
-                image={getCldImageUrl({
-                    width: 1920,
-                    height: 1080,
-                    src: 'images/projects/ypca/thumbnail-cover',
-                })}
-                live="http://yellowpagescalifornia.com/"
+                image={{
+                    src: 'images/projects/ypca/thumbnail-cover.jpg',
+                    width: 2036,
+                    height: 2546,
+                    color: '#fed85c',
+                }}
+                live="https://yellowpagescalifornia.com/"
             />
             <FeaturedProjectCard
                 title="Simpsi Govern"
-                description="Developed a comprehensive Admin Panel and CMS for managing a spiritual content platform. "
+                description="Project management platform to manage projects from organization to low level department with different assigned roles."
                 href=""
-                image={getCldImageUrl({
-                    width: 1920,
-                    height: 1080,
-                    src: 'images/projects/simpsi/thumbnail-cover',
-                })}
+                image={{
+                    src: 'images/projects/simpsi/thumbnail-cover.jpg',
+                    width: 2036,
+                    height: 1684,
+                    color: '#5193fb',
+                }}
                 live=""
             />
         </section>
@@ -60,29 +62,45 @@ function FeaturedProjectCard({
     image,
     href,
     live,
-    aspect = '4/3',
 }: {
     title: string;
     description: string;
-    image: string;
+    image: {
+        src: string;
+        width: number;
+        height: number;
+        color: string;
+    };
     href: string;
     live: string | null;
-    aspect?: string;
 }) {
     return (
-        <div className="relative isolate flex flex-col">
-            <div className="relative bg-muted" style={{ aspectRatio: aspect }}>
+        <div className="group/featured-card relative isolate flex flex-col">
+            <div className="relative overflow-hidden not-group-first/featured-card:-ml-px">
                 <Noise />
-                <Image src={image} alt={title} unoptimized fill className="object-cover" preload={true} />
+                <Image
+                    src={image.src}
+                    width={image.width}
+                    height={image.height}
+                    alt={title}
+                    unoptimized
+                    preload
+                    className="scale-103 object-cover transition-transform will-change-transform group-hover/featured-card:scale-100"
+                />
+                <span className="absolute inset-0 -z-1" style={{ backgroundColor: image.color }}></span>
             </div>
-            <div className="flex flex-col px-8 pt-6 pb-10">
+            <div className="flex flex-col px-8 pt-6 pr-20 pb-10">
                 <TitleText>
                     {live ? (
-                        <a href={live} className={'flex items-center gap-2 underline-offset-4 hover:underline'}>
+                        <TextLink
+                            href={live}
+                            size={'h3'}
+                            className={'mb-0 flex items-center gap-2 decoration-transparent decoration-[1.5px]'}
+                        >
                             <span className="absolute inset-0"></span>
                             {title}
                             <Icon node={Globe} className="size-4 text-foreground/40" />
-                        </a>
+                        </TextLink>
                     ) : (
                         <span className={'flex items-center gap-2'}>
                             {title}
@@ -95,13 +113,22 @@ function FeaturedProjectCard({
                         </span>
                     )}
                 </TitleText>
-                <Text className="font-medium" tone={'muted-light'}>
+                <Text className="max-w-[40ch] font-medium" tone={'muted-light'}>
                     {description}
                 </Text>
             </div>
-            <div className="z-10 mt-auto flex px-8 pb-6">
-                <Link href={href} className={cn(buttonVariants({ variant: 'link', className: 'px-0 h-auto' }))}>
-                    Case study <Icon node={ArrowRight} />
+            <div className="z-10 mt-auto flex px-8 pb-10">
+                <Link
+                    href={href}
+                    className={cn(
+                        typeset({
+                            variant: 'link',
+                            size: 'paragraph',
+                            className: 'inline-flex gap-1 items-center decoration-transparent font-medium',
+                        }),
+                    )}
+                >
+                    Case study <Icon node={ArrowRight} className="size-3.5" />
                 </Link>
             </div>
         </div>

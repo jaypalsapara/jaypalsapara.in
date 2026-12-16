@@ -1,4 +1,4 @@
-import { Icon } from '@/components/ui/icon';
+import { Text } from '@/components/typography';
 import { wrapperVariant } from '@/components/wrapper';
 import { cn } from 'cn';
 import {
@@ -29,7 +29,7 @@ const overview: OverviewProps[] = [
     },
     {
         label: 'People use',
-        value: '7,500+',
+        value: '12,500+',
         icon: Users,
     },
     {
@@ -57,7 +57,7 @@ const overview: OverviewProps[] = [
 
 function PortfolioOverview({ className }: Props) {
     return (
-        <section className={cn(wrapperVariant({ className: 'grid grid-cols-6 py-12' }), className)}>
+        <section className={cn(wrapperVariant({ className: 'grid grid-cols-6 py-24' }), className)}>
             {overview.map((item) => (
                 <OverviewCard key={`overview-${item.label}`} overview={item} />
             ))}
@@ -67,13 +67,12 @@ function PortfolioOverview({ className }: Props) {
 
 function OverviewCard({ overview }: { overview: OverviewProps }) {
     return (
-        <div className="group/overview flex flex-col items-center gap-0 space-y-2 text-center">
-            <span className="grid size-10 place-content-center rounded-md grayscale group-hover/overview:grayscale-0">
+        <div className="group/overview flex flex-col items-center justify-center gap-0 text-center">
+            {/* <span className="grid size-10 place-content-center rounded-md grayscale group-hover/overview:grayscale-0">
                 <Icon node={overview.icon} className="size-6 stroke-[1.5] text-brand" />
-            </span>
-            <p className="text-sm tracking-[-0.01em] text-muted-foreground">
-                <span className="font-medium text-foreground">{overview.value}</span> {overview.label}
-            </p>
+            </span> */}
+            <Text size={'h3'}>{overview.value}</Text>
+            <Text tone={'muted'}>{overview.label}</Text>
         </div>
     );
 }

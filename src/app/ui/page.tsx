@@ -1,8 +1,6 @@
 import { DisplayText, HeadingText, SubtitleText, Text, TitleText } from '@/components/typography';
 
-interface Props {}
-
-export default function Ui({}: Props) {
+export default function Ui() {
     return (
         <div className="flex max-w-[60ch] flex-col p-12">
             <DisplayText>Laravel helps you build and scale ambitious applications.</DisplayText>
