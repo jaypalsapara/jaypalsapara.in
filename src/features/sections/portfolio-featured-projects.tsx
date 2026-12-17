@@ -1,5 +1,4 @@
 import { Noise } from '@/components/noise';
-import { buttonVariants } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { wrapperVariant } from '@/components/wrapper';
 import { cn } from 'cn';
