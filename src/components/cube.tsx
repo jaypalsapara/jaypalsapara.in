@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { Fragment, cloneElement } from 'react';
 import type { ComponentProps, CSSProperties, ReactElement, SVGProps } from 'react';
 
@@ -115,8 +116,8 @@ const config: Record<CubeVariant, CubeConfigProps> = {
 
 interface Props extends Omit<SVGProps<SVGSVGElement>, 'color'> {
     variant?: CubeVariant;
-    /** Multiplier on the variant's original size. */
-    scale?: number;
+    /** Rendered length in px of the outer front face's vertical edge. */
+    faceHeight?: number;
     /** Fill of the inner faces. */
     color?: string;
     /** Fill of the inner front face. */
@@ -135,18 +136,23 @@ function fitToFace(child: ReactElement) {
     });
 }
 
+/* Vertical edge of the outer front face, in viewBox units (same for all variants) */
+const FACE_EDGE = 256;
+
 function Cube({
     variant = 'fat',
-    scale = 1,
+    faceHeight = 64,
     color,
     highlightColor,
     strokeColor,
     showShadow = true,
+    className,
     children,
     ...svgProps
 }: Props) {
     const matrix = config[variant];
     const floor = matrix.outer.back[0];
+    const scale = faceHeight / FACE_EDGE;
 
     const renderFace = (
         { name, fillColor, strokeColor: stroke, strokeLineJoin, ...rect }: FacesProps,
@@ -160,11 +166,23 @@ function Cube({
             viewBox={`0 0 ${matrix.width} ${matrix.height}`}
             fill="none"
             aria-hidden="true"
+            overflow="visible"
+            className={cn('group/cube', className)}
             {...svgProps}
         >
-            {showShadow && <rect width={floor.width} height={floor.height} transform={floor.transform} fill="black" />}
-            <g>{matrix.outer.back.map((f) => renderFace(f))}</g>
-            <g>
+            {showShadow && (
+                <rect
+                    className="opacity-0 transition-opacity group-hover/cube:opacity-80"
+                    width={floor.width}
+                    height={floor.height}
+                    transform={floor.transform}
+                    fill="black"
+                />
+            )}
+            <g className="transition-transform will-change-transform group-hover/cube:translate-y-[-5%]">
+                {matrix.outer.back.map((f) => renderFace(f))}
+            </g>
+            <g className="transition-transform will-change-transform group-hover/cube:translate-y-[-5%]">
                 {matrix.inner.map((f) => {
                     const isFront = f.name === 'front';
                     return (
@@ -182,18 +200,29 @@ function Cube({
                     );
                 })}
             </g>
-            <g>{matrix.outer.front.map((f) => renderFace(f))}</g>
+            <g className="transition-transform will-change-transform group-hover/cube:translate-y-[-5%]">
+                {matrix.outer.front.map((f) => renderFace(f))}
+            </g>
         </svg>
     );
 }
 
+/* Wraps the child in a box that fills the face */
 function CubeContent({
     children,
+    className,
     ...props
 }: Omit<ComponentProps<'div'>, 'children'> & {
     children: ReactElement;
 }) {
-    return <div {...props}>{fitToFace(children)}</div>;
+    return (
+        <div
+            className={cn('flex size-full items-center justify-center overflow-hidden fill-black', className)}
+            {...props}
+        >
+            {fitToFace(children)}
+        </div>
+    );
 }
 
 export { Cube, CubeContent };
