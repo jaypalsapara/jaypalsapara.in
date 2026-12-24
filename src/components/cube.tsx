@@ -1,4 +1,5 @@
-import type { ReactNode, SVGProps } from 'react';
+import { Fragment, cloneElement } from 'react';
+import type { ComponentProps, CSSProperties, ReactElement, SVGProps } from 'react';
 
 type CubeVariant = 'fat' | 'thick' | 'slim';
 
@@ -122,7 +123,16 @@ interface Props extends Omit<SVGProps<SVGSVGElement>, 'color'> {
     highlightColor?: string;
     strokeColor?: string;
     showShadow?: boolean;
-    children?: ReactNode;
+    /** An <img>, <svg> or SVG component, fitted to the inner front face. */
+    children?: ReactElement;
+}
+
+/* Sizes an <img>, <svg> or SVG component to fill the face */
+function fitToFace(child: ReactElement) {
+    const { style } = child.props as { style?: CSSProperties };
+    return cloneElement(child as ReactElement<{ style?: CSSProperties }>, {
+        style: { display: 'block', width: '100%', height: '100%', objectFit: 'contain', ...style },
+    });
 }
 
 function Cube({
@@ -155,12 +165,36 @@ function Cube({
             {showShadow && <rect width={floor.width} height={floor.height} transform={floor.transform} fill="black" />}
             <g>{matrix.outer.back.map((f) => renderFace(f))}</g>
             <g>
-                {matrix.inner.map((f) => renderFace(f, (f.name === 'front' ? highlightColor : color) ?? f.fillColor))}
+                {matrix.inner.map((f) => {
+                    const isFront = f.name === 'front';
+                    return (
+                        <Fragment key={f.name}>
+                            {renderFace(f, (isFront ? highlightColor : color) ?? f.fillColor)}
+                            {isFront && children && (
+                                <g transform={f.transform}>
+                                    {/* HTML box with the face's size; clips whatever overflows */}
+                                    <foreignObject width={f.width} height={f.height}>
+                                        {children}
+                                    </foreignObject>
+                                </g>
+                            )}
+                        </Fragment>
+                    );
+                })}
             </g>
             <g>{matrix.outer.front.map((f) => renderFace(f))}</g>
         </svg>
     );
 }
 
-export { Cube };
+function CubeContent({
+    children,
+    ...props
+}: Omit<ComponentProps<'div'>, 'children'> & {
+    children: ReactElement;
+}) {
+    return <div {...props}>{fitToFace(children)}</div>;
+}
+
+export { Cube, CubeContent };
 export type { CubeVariant, Props as CubeProps };
