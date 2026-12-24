@@ -1,3 +1,4 @@
+import Odometer from '@/components/odometer';
 import { HeadingText, Text } from '@/components/typography';
 import { wrapperVariant } from '@/components/wrapper';
 import { cn } from 'cn';
@@ -17,51 +18,65 @@ interface Props {
 
 type OverviewProps = {
     label: string;
-    value: string;
+    value: number;
     icon: LucideIcon;
+    prefix: string;
+    suffix: string;
 };
 
 const overview: OverviewProps[] = [
     {
         label: 'Projects shipped',
-        value: '6',
+        value: 6,
         icon: PackageCheck,
+        prefix: '',
+        suffix: '',
     },
     {
         label: 'People use',
-        value: '12,500+',
+        value: 12_500,
         icon: Users,
+        prefix: '',
+        suffix: '+',
     },
     {
         label: 'Happy clients',
-        value: '5',
+        value: 5,
         icon: FaceSlightlySmiling,
+        prefix: '',
+        suffix: '',
     },
 
     {
         label: 'Sucess score',
-        value: '100%',
+        value: 100,
         icon: CircleCheck,
+        prefix: '',
+        suffix: '%',
     },
     {
         label: 'Avg. rating',
-        value: '4.9',
+        value: 4.9,
         icon: Star,
+        prefix: '',
+        suffix: '',
     },
     {
         label: 'Years experince',
-        value: '4',
+        value: 4,
         icon: BriefcaseBusiness,
+        prefix: '',
+        suffix: '',
     },
 ];
 
 function PortfolioOverview({ className }: Props) {
     return (
-        <section className={cn('divide-y', className)}>
-            <div className={cn(wrapperVariant({ className: 'pt-20' }))}>
-                <HeadingText className="max-w-[65ch]">Numbers that reflect trust and success.</HeadingText>
+        <section className={cn(wrapperVariant({ className: 'divide-y p-0 border-x-0' }), className)}>
+            <div className={cn(wrapperVariant({ className: 'pt-20 pb-10' }))}>
+                <HeadingText className="max-w-[45ch]">Numbers that reflect trust and success.</HeadingText>
                 <Text className="max-w-[65ch]" tone={'muted-light'}>
-                    A reflection of the experience, dedication, and meaningful results built throughout my journey as a
+                    A reflection of the experience, dedication, and meaningful results built throughout his journey as a
                     full-stack developer. Every milestone represents progress, successful collaborations, and trust
                     earned along the way.
                 </Text>
@@ -81,7 +96,11 @@ function OverviewCard({ overview }: { overview: OverviewProps }) {
             {/* <span className="grid size-10 place-content-center rounded-md grayscale group-hover/overview:grayscale-0">
                 <Icon node={overview.icon} className="size-6 stroke-[1.5] text-brand" />
             </span> */}
-            <Text size={'h3'}>{overview.value}</Text>
+            <Text size={'h3'} className="mb-0">
+                {overview.prefix}
+                {new Intl.NumberFormat('en-IN').format(overview.value)}
+                {overview.suffix}
+            </Text>
             <Text tone={'muted-light'}>{overview.label}</Text>
         </div>
     );

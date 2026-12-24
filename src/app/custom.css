@@ -11,3 +11,18 @@
         @apply underline decoration-primary/30 decoration-1 underline-offset-[0.2em] transition-colors hover:decoration-primary data-[ink=true]:font-medium data-[ink=true]:text-primary;
     }
 }
+
+@utility pile {
+    display: grid;
+    grid-template-areas: 'pile';
+    place-items: center;
+    > * {
+        grid-area: pile;
+    }
+}
+
+@utility prose {
+    & > * + * {
+        margin-block-start: var(--prose-flow, 1em);
+    }
+}

@@ -22,6 +22,7 @@ export const typeset = cva('text-pretty', {
             body: 'text-base/normal font-normal tracking-[-0.02em]',
             paragraph: 'text-sm/normal font-normal tracking-[-0.01em]',
             caption: 'text-xs/[1.6] font-normal tracking-[-0.005em]',
+            inherit: '',
         },
         tone: {
             default: 'text-foreground',
