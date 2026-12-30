@@ -50,7 +50,7 @@ function face(
         width,
         height,
         transform: `matrix(${PLANES[plane]} ${x} ${y})`,
-        strokeColor: 'black',
+        strokeColor: '#000000',
         strokeLineJoin: 'bevel',
         strokeWidth,
         ...fill,

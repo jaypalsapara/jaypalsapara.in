@@ -16,7 +16,7 @@ function PortfolioAbout({ className }: Props) {
                         His work spans web and mobile applications.
                     </span>
                 </HeadingText>
-                <Text className="max-w-[60ch]" tone={'muted-light'}>
+                <Text className="max-w-[60ch]" tone={'muted'}>
                     Over the years, he has worked with companies, startups, and clients to turn ideas into reliable
                     digital products. He helps businesses strengthen their digital presence, streamline processes, reach
                     new customers, and build products ready to grow.

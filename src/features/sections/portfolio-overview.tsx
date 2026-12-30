@@ -75,7 +75,7 @@ function PortfolioOverview({ className }: Props) {
         <section className={cn(wrapperVariant({ className: 'divide-y p-0 border-x-0' }), className)}>
             <div className={cn(wrapperVariant({ className: 'pt-20 pb-10' }))}>
                 <HeadingText className="max-w-[45ch]">Numbers that reflect trust and success.</HeadingText>
-                <Text className="max-w-[65ch]" tone={'muted-light'}>
+                <Text className="max-w-[65ch]" tone={'muted'}>
                     A reflection of the experience, dedication, and meaningful results built throughout his journey as a
                     full-stack developer. Every milestone represents progress, successful collaborations, and trust
                     earned along the way.
